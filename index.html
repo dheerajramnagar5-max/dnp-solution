@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073b91">
+<meta name="description" content="DNP Solutions — Photo Editing, Video Editing, Poster and Graphic Design Studio.">
+<title>DNP Solutions | Dheeraj Net Point Solution</title>
+<style>
+:root{--navy:#06265d;--blue:#0755c9;--blue2:#287be8;--pale:#edf5ff;--ink:#132744;--muted:#63748d;--line:#dbe7f6;--white:#fff;--shadow:0 16px 42px #092e6817}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7faff;color:var(--ink);line-height:1.55}
+a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}
+.top{background:#041d49;color:#dceaff;text-align:center;padding:8px 12px;font-size:12px;letter-spacing:.3px}
+header{position:sticky;top:0;z-index:30;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:900;font-size:17px}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,#3188f3,#062c76);color:white;display:grid;place-items:center;font-size:17px;box-shadow:0 8px 18px #0755c933}
+.brand small{display:block;font-size:9px;letter-spacing:1.1px;color:#71829a;font-weight:800}
+.links{display:flex;gap:19px;font-size:13px;font-weight:700;color:#425572}.links a:hover{color:var(--blue)}
+.btn{border:0;border-radius:11px;padding:12px 17px;background:var(--blue);color:white;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 20px #0755c92b;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#0645a6}.btn.outline{background:white;color:var(--blue);border:1px solid #c8daf2;box-shadow:none}.btn.small{padding:9px 12px;font-size:12px}
+.menu{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 11px;font-size:20px;color:var(--navy)}
+.hero{background:radial-gradient(circle at 80% 20%,#3185ed 0,transparent 32%),linear-gradient(120deg,#061f50,#0755c9 68%,#176fe0);color:white;overflow:hidden}
+.hero-in{max-width:1180px;margin:auto;padding:76px 20px 82px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-block;border:1px solid #ffffff55;background:#ffffff15;padding:7px 12px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1.3px}
+h1{font-size:clamp(38px,5.4vw,65px);line-height:1.06;letter-spacing:-1.7px;margin:19px 0}
+h1 span{color:#a9d4ff}.hero p{color:#e2efff;font-size:16px;max-width:600px;margin:0 0 25px}.actions{display:flex;gap:11px;flex-wrap:wrap}
+.hero .btn.outline{background:#fff;color:#0755c9;border:0}
+.showcase{background:#ffffff15;border:1px solid #ffffff40;border-radius:23px;padding:20px;box-shadow:0 22px 55px #001a4a44;transform:rotate(1deg)}
+.showcase img{width:100%;height:225px;object-fit:cover;border-radius:15px;display:block}
+.show-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 2px 0;font-size:13px}.show-foot span:last-child{color:#b9dcff}
+section{padding:70px 20px}.wrap{max-width:1180px;margin:auto}.heading{text-align:center;max-width:700px;margin:0 auto 34px}
+.kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--blue)}h2{font-size:clamp(28px,4vw,39px);line-height:1.15;color:var(--navy);margin:8px 0 12px}
+.heading p,.muted{color:var(--muted);font-size:14px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 7px 24px #163b7010;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b8d1f2}
+.ic{width:49px;height:49px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:24px;margin-bottom:13px}
+.card h3{margin:0 0 6px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}
+.tools{background:#edf5ff}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.toolbox{background:white;border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}
+.toolbox h3{color:var(--navy);margin:0 0 6px;font-size:19px}
+.upload{border:2px dashed #aac8ef;background:#f7fbff;border-radius:14px;padding:18px;text-align:center;margin:15px 0;color:#45617f}
+.upload input{max-width:100%;margin-top:10px;font-size:12px}
+.preview{background:#071b3b;border-radius:14px;min-height:250px;display:grid;place-items:center;overflow:hidden;color:#b9cce7;padding:12px}
+.preview canvas{max-width:100%;max-height:430px;object-fit:contain;display:none}
+.preview video{max-width:100%;max-height:420px;display:none}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:15px}
+.control label{font-size:12px;font-weight:700;color:#405572;display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+.control input[type=range]{width:100%;accent-color:var(--blue)}
+.control input[type=text],.control select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px}
+.full{grid-column:1/-1}
+.rowbtn{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.hint{font-size:11px;color:#71829a;margin-top:10px}
+.service-form{display:grid;gap:11px}
+.service-form label{font-size:12px;font-weight:800;color:#425572}
+.service-form input,.service-form select,.service-form textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.service-form textarea{min-height:85px;resize:vertical}
+.service-form input[type=file]{padding:8px;font-size:12px}
+.notice{background:#fff8e8;border:1px solid #f4dfae;color:#72551d;border-radius:11px;padding:11px 13px;font-size:12px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.step{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}.step b{color:var(--blue);font-size:12px}.step h3{color:var(--navy);font-size:17px;margin:9px 0 5px}.step p{color:var(--muted);font-size:13px;margin:0}
+.about{background:white}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.about-box{padding:30px;border-radius:22px;background:linear-gradient(140deg,#e8f2ff,#f8fbff);border:1px solid #d6e6fa}
+.big{font-size:44px;font-weight:1000;color:white;background:linear-gradient(140deg,#3188f3,#062c76);width:92px;height:92px;border-radius:24px;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 12px 25px #0755c933}
+.checks{padding:0;list-style:none;display:grid;gap:10px;margin-top:18px}.checks li:before{content:"✓";color:#0a8c57;font-weight:900;margin-right:10px}
+.contact{background:linear-gradient(120deg,#061f50,#0755c9);color:white}.contact h2{color:white}.contact .heading p{color:#d8e8ff}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+.contact-panel{background:#ffffff13;border:1px solid #ffffff35;border-radius:17px;padding:23px}
+.contact-panel h3{margin:0 0 14px}.contact-panel p{font-size:13px;color:#e1edff}
+.contact-panel label{display:block;font-size:12px;margin:11px 0 5px;color:#e2eeff}
+.contact-panel input,.contact-panel textarea,.contact-panel select{width:100%;padding:11px;border:1px solid #ffffff55;border-radius:9px;background:white;color:#172b48}
+.contact-panel textarea{min-height:80px}
+.contact-panel .btn{background:white;color:var(--blue);width:100%;margin-top:13px}
+footer{background:#041b42;color:#cbdcf3;padding:23px 20px;font-size:12px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:#20bd68;color:white;display:grid;place-items:center;font-size:25px;box-shadow:0 7px 24px #0004;z-index:25}
+@media(max-width:820px){.links{display:none;position:absolute;top:68px;left:12px;right:12px;background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);flex-direction:column}.links.open{display:flex}.menu{display:block}.nav>.btn{display:none}.hero-in{grid-template-columns:1fr;padding:58px 20px}.showcase{max-width:540px}.services{grid-template-columns:repeat(2,1fr)}.editor-grid,.about-grid,.contact-grid{grid-template-columns:1fr}}
+@media(max-width:540px){section{padding:55px 15px}.services,.how{grid-template-columns:1fr}.hero-in{padding:52px 16px}.hero p{font-size:14px}.actions .btn{width:100%}.controls{grid-template-columns:1fr}.full{grid-column:auto}.showcase img{height:180px}}
+</style>
+</head>
+<body>
+<div class="top">DNP SOLUTIONS · PHOTO • VIDEO • GRAPHIC DESIGN STUDIO</div>
+<header><nav class="nav">
+<a class="brand" href="#home"><span class="logo">DNP</span><span>DNP SOLUTIONS<small>DHEERAJ NET POINT SOLUTION</small></span></a>
+<div class="links" id="links"><a href="#home">होम</a><a href="#services">सेवाएँ</a><a href="#editor">Online Editor</a><a href="#order">ऑर्डर करें</a><a href="#about">हमारे बारे में</a></div>
+<a class="btn" href="#order">काम शुरू करें ↗</a><button class="menu" id="menu" aria-label="मेन्यू">☰</button>
+</nav></header>
+<main>
+<section class="hero" id="home"><div class="hero-in">
+<div><span class="pill">YOUR CREATIVE DIGITAL STUDIO</span><h1>आपकी Creativity,<br><span>हमारी Editing.</span></h1>
+<p>फोटो एडिटिंग, वीडियो एडिटिंग, पोस्टर डिजाइन और डिजिटल क्रिएटिव सेवाएँ — खुद ऑनलाइन एडिट करें या DNP टीम से एडिटिंग करवाएँ।</p>
+<div class="actions"><a class="btn outline" href="#editor">खुद एडिट करें ↓</a><a class="btn" href="#order">एडिटिंग ऑर्डर करें →</a></div></div>
+<div class="showcase"><img src="https://images.unsplash.com/photo-1494379941221-6eec7d5f2f3c?auto=format&fit=crop&w=1000&q=85" alt="Creative editing workspace" onerror="this.style.display='none'"><div class="show-foot"><b>DNP Creative Studio</b><span>DESIGN • EDIT • CREATE</span></div></div>
+</div></section>
+<section id="services"><div class="wrap"><div class="heading"><span class="kicker">OUR CREATIVE SERVICES</span><h2>आपके हर क्रिएटिव काम का समाधान</h2><p>अपने फोटो, वीडियो और डिजाइन को एक नया प्रोफेशनल लुक दें।</p></div>
+<div class="services">
+<div class="card"><div class="ic">📸</div><h3>Photo Editing</h3><p>Background change, photo retouch, color correction और creative effects.</p></div>
+<div class="card"><div class="ic">🎬</div><h3>Video Editing</h3><p>Reels, Shorts, birthday videos, cinematic edits और social media videos.</p></div>
+<div class="card"><div class="ic">🖼️</div><h3>Poster Designing</h3><p>Festival, birthday, business promotion और event posters.</p></div>
+<div class="card"><div class="ic">✨</div><h3>Logo Designing</h3><p>Business logo, YouTube branding और creative identity.</p></div>
+<div class="card"><div class="ic">📱</div><h3>Social Media Design</h3><p>Instagram posts, YouTube thumbnails, status और banners.</p></div>
+<div class="card"><div class="ic">💍</div><h3>Album & Collage</h3><p>Photo collage, invitation design और special memory layouts.</p></div>
+</div></div></section>
+
+<section class="tools" id="editor"><div class="wrap"><div class="heading"><span class="kicker">TRY IT YOURSELF</span><h2>Online Photo & Video Preview</h2><p>अपनी फोटो चुनें, basic effects लगाएँ और edited image डाउनलोड करें। वीडियो यहाँ preview कर सकते हैं।</p></div>
+<div class="editor-grid">
+<div class="toolbox"><h3>📷 Photo Editor</h3><p class="muted">फोटो आपके इसी डिवाइस के ब्राउज़र में एडिट होती है।</p>
+<div class="upload">अपनी फोटो चुनें<br><input type="file" id="photoFile" accept="image/*"></div>
+<div class="preview"><span id="photoEmpty">फोटो का Preview यहाँ दिखाई देगा</span><canvas id="canvas"></canvas></div>
+<div class="controls">
+<div class="control"><label>Brightness <output id="brightVal">100%</output></label><input type="range" id="bright" min="30" max="180" value="100"></div>
+<div class="control"><label>Contrast <output id="contrastVal">100%</output></label><input type="range" id="contrast" min="30" max="180" value="100"></div>
+<div class="control"><label>Saturation <output id="satVal">100%</output></label><input type="range" id="sat" min="0" max="200" value="100"></div>
+<div class="control"><label>Grayscale <output id="grayVal">0%</output></label><input type="range" id="gray" min="0" max="100" value="0"></div>
+<div class="control full"><label>फोटो पर टेक्स्ट (वैकल्पिक)</label><input type="text" id="overlayText" placeholder="अपना टेक्स्ट लिखें"></div>
+</div>
+<div class="rowbtn"><button class="btn small" id="resetPhoto" type="button">Reset</button><button class="btn small" id="downloadPhoto" type="button">Edited Photo डाउनलोड करें ↓</button></div>
+<p class="hint">नोट: यह शुरुआती browser-based photo editor है। Original फोटो सर्वर पर अपलोड नहीं होती।</p>
+</div>
+<div class="toolbox"><h3>🎞️ Video Preview</h3><p class="muted">वीडियो चुनकर preview देखें। एडिटिंग का पूरा काम DNP से ऑर्डर कर सकते हैं।</p>
+<div class="upload">अपना वीडियो चुनें<br><input type="file" id="videoFile" accept="video/*"></div>
+<div class="preview"><span id="videoEmpty">वीडियो का Preview यहाँ दिखाई देगा</span><video id="video" controls></video></div>
+<div class="rowbtn"><button class="btn small outline" id="clearVideo" type="button">वीडियो हटाएँ</button><a class="btn small" href="#order">वीडियो एडिट करवाएँ ↗</a></div>
+<div class="notice" style="margin-top:16px">वीडियो preview उपलब्ध है। Advanced video effects, transitions और final export के लिए DNP की editing service चुनें।</div>
+</div>
+</div></div></section>
+
+<section id="order"><div class="wrap"><div class="heading"><span class="kicker">PLACE YOUR ORDER</span><h2>DNP से एडिटिंग करवाएँ</h2><p>अपनी जरूरत और फाइल की जानकारी दें। WhatsApp पर ऑर्डर मैसेज तैयार होगा।</p></div>
+<div class="editor-grid">
+<div class="toolbox"><h3>आपका क्रिएटिव काम, हमारी जिम्मेदारी</h3><p class="muted">फोटो, वीडियो, पोस्टर या लोगो — अपनी जरूरत बताइए। हम काम की जानकारी लेकर आगे की प्रक्रिया बताएँगे।</p>
+<div class="checks"><div>फोटो और background editing</div><div>वीडियो reels और shorts</div><div>पोस्टर, बैनर और thumbnail</div><div>लोगो और social media creatives</div></div>
+<div class="notice" style="margin-top:20px">अपनी फाइल WhatsApp पर भेजने से पहले उसमें मौजूद निजी जानकारी जाँच लें।</div></div>
+<div class="toolbox"><form class="service-form" id="orderForm">
+<div><label for="custName">आपका नाम *</label><input id="custName" required placeholder="नाम लिखें"></div>
+<div><label for="custPhone">मोबाइल नंबर (वैकल्पिक)</label><input id="custPhone" inputmode="numeric" placeholder="मोबाइल नंबर"></div>
+<div><label for="workType">कौन-सा काम करवाना है? *</label><select id="workType" required><option value="">सेवा चुनें</option><option>Photo Editing</option><option>Video Editing</option><option>Poster Designing</option><option>Logo Designing</option><option>Social Media Design</option><option>Album / Collage</option><option>Other</option></select></div>
+<div><label for="details">काम की जानकारी *</label><textarea id="details" required placeholder="जैसे: फोटो का background बदलना है..."></textarea></div>
+<div><label for="fileAttach">फाइल चुनें (वैकल्पिक — WhatsApp में अलग से अटैच करनी होगी)</label><input id="fileAttach" type="file" accept="image/*,video/*"></div>
+<button class="btn" type="submit">WhatsApp पर ऑर्डर भेजें ↗</button>
+<p class="hint">यह फॉर्म फाइल को अपने-आप अपलोड नहीं करता। WhatsApp खुलने पर चुनी हुई फाइल अलग से attach करें।</p>
+</form></div>
+</div></div></section>
+<section class="about" id="about"><div class="wrap about-grid">
+<div><span class="kicker">ABOUT DNP</span><h2>DNP Solutions — Dheeraj Net Point Solution</h2><p class="muted">DNP एक creative digital studio के रूप में फोटो, वीडियो और graphic design से जुड़ी सेवाएँ उपलब्ध कराने के लिए बनाया गया है। ग्राहक चाहें तो उपलब्ध basic photo editor खुद इस्तेमाल कर सकते हैं या DNP से professional editing का अनुरोध कर सकते हैं।</p></div>
+<div class="about-box"><div class="big">DNP</div><h3 style="color:var(--navy);margin:0 0 5px">Design. New. Possibilities.</h3><p class="muted">आपकी सोच को डिजिटल पहचान।</p></div>
+</div></section>
+<section><div class="wrap"><div class="heading"><span class="kicker">SIMPLE PROCESS</span><h2>कैसे काम होगा?</h2></div><div class="how">
+<div class="step"><b>STEP 01</b><h3>खुद एडिट करें या ऑर्डर दें</h3><p>Online photo editor आजमाएँ या अपनी जरूरत का ऑर्डर भरें।</p></div>
+<div class="step"><b>STEP 02</b><h3>WhatsApp पर बात करें</h3><p>काम की जानकारी और जरूरी फाइल WhatsApp पर साझा करें।</p></div>
+<div class="step"><b>STEP 03</b><h3>काम पूरा करवाएँ</h3><p>कीमत, समय और final design की जानकारी तय करें।</p></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="heading"><span class="kicker" style="color:#b9d9ff">CONTACT DNP</span><h2>चलिए, आपका अगला डिजाइन बनाते हैं!</h2><p>ऑर्डर या जानकारी के लिए WhatsApp पर संपर्क करें।</p></div><div class="contact-grid">
+<div class="contact-panel"><h3>DNP Solutions</h3><p><b>पूरा नाम:</b> Dheeraj Net Point Solution</p><p><b>सेवाएँ:</b> Photo, Video & Graphic Editing</p><p><b>स्थान:</b> Mariyahu, Jaunpur, Uttar Pradesh</p><p style="font-size:11px;margin-top:15px"><b>WhatsApp:</b> +91 73094 42074</p></div>
+<div class="contact-panel"><h3>सीधा संदेश</h3><p>अपना संदेश भेजने के लिए ऑर्डर फॉर्म का उपयोग करें।</p><a class="btn" style="margin-top:15px;background:white;color:var(--blue)" href="#order">ऑर्डर फॉर्म खोलें ↗</a></div>
+</div></div></section>
+</main>
+<footer><div class="foot"><span>© <span id="year"></span> DNP Solutions — Dheeraj Net Point Solution</span><span>Photo • Video • Poster • Creative Design</span></div></footer>
+<a class="float" id="waFloat" href="#" aria-label="WhatsApp">✆</a>
+<script>
+// DNP Solutions WhatsApp संपर्क नंबर (भारत country code सहित)
+const WHATSAPP_NUMBER = "917309442074";
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+$("menu").addEventListener("click",()=>$("links").classList.toggle("open"));
+$("links").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("links").classList.remove("open")));
+function sendWA(message){
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+$("waFloat").addEventListener("click",e=>{e.preventDefault();sendWA("नमस्ते DNP Solutions! मुझे आपकी editing services की जानकारी चाहिए।");});
+$("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const msg="नमस्ते DNP Solutions! मुझे editing का ऑर्डर देना है।\nनाम: "+$("custName").value.trim()+"\nमोबाइल: "+($("custPhone").value.trim()||"नहीं दिया")+"\nसेवा: "+$("workType").value+"\nकाम की जानकारी: "+$("details").value.trim()+"\nफाइल: "+($("fileAttach").files[0]?$("fileAttach").files[0].name+" (कृपया WhatsApp में attach करें)":"अभी नहीं चुनी");
+ sendWA(msg);
+});
+// Basic in-browser photo editor
+let sourceImage=null;
+const canvas=$("canvas"),ctx=canvas.getContext("2d");
+const sliders=[["bright","brightVal","%"],["contrast","contrastVal","%"],["sat","satVal","%"],["gray","grayVal","%"]];
+function drawPhoto(){
+ if(!sourceImage)return;
+ const max=1400,scale=Math.min(1,max/sourceImage.width,max/sourceImage.height);
+ canvas.width=Math.round(sourceImage.width*scale);canvas.height=Math.round(sourceImage.height*scale);
+ ctx.filter=`brightness(${$("bright").value}%) contrast(${$("contrast").value}%) saturate(${$("sat").value}%) grayscale(${$("gray").value}%)`;
+ ctx.drawImage(sourceImage,0,0,canvas.width,canvas.height);ctx.filter="none";
+ const text=$("overlayText").value.trim();
+ if(text){const size=Math.max(20,Math.round(canvas.width*.045));ctx.font=`bold ${size}px Arial`;ctx.textAlign="center";ctx.textBaseline="bottom";ctx.lineWidth=Math.max(3,size*.12);ctx.strokeStyle="rgba(0,0,0,.7)";ctx.fillStyle="white";ctx.strokeText(text,canvas.width/2,canvas.height-18);ctx.fillText(text,canvas.width/2,canvas.height-18);}
+}
+sliders.forEach(([id,out,suffix])=>$(id).addEventListener("input",()=>{$(out).value=$(id).value+suffix;drawPhoto();}));
+$("overlayText").addEventListener("input",drawPhoto);
+$("photoFile").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("image/")){alert("कृपया image file चुनें।");return;}
+ const url=URL.createObjectURL(file);const img=new Image();
+ img.onload=()=>{sourceImage=img;$("photoEmpty").style.display="none";canvas.style.display="block";drawPhoto();URL.revokeObjectURL(url);};
+ img.onerror=()=>alert("यह फोटो खुल नहीं सकी। दूसरी फोटो चुनें।");img.src=url;
+});
+$("resetPhoto").addEventListener("click",()=>{sliders.forEach(([id,out])=>{$(id).value=id==="gray"?0:100;$(out).value=$(id).value+"%";});$("overlayText").value="";drawPhoto();});
+$("downloadPhoto").addEventListener("click",()=>{if(!sourceImage){alert("पहले फोटो चुनें।");return;}const a=document.createElement("a");a.download="DNP-Edited-Photo.png";a.href=canvas.toDataURL("image/png");a.click();});
+$("videoFile").addEventListener("change",e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(!file.type.startsWith("video/")){alert("कृपया video file चुनें।");return;}
+ const v=$("video");if(v.dataset.url)URL.revokeObjectURL(v.dataset.url);
+ const url=URL.createObjectURL(file);v.dataset.url=url;v.src=url;v.style.display="block";$("videoEmpty").style.display="none";v.load();
+});
+$("clearVideo").addEventListener("click",()=>{const v=$("video");v.pause();v.removeAttribute("src");v.load();if(v.dataset.url)URL.revokeObjectURL(v.dataset.url);v.style.display="none";$("videoEmpty").style.display="block";$("videoFile").value="";});
+</script>
+</body>
+</html>
